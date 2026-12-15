@@ -1,0 +1,2460 @@
+{
+  "actionTypes": {
+    "compile-wasm-artifact": {
+      "apiName": "compile-wasm-artifact",
+      "description": "Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata.",
+      "displayName": "Compile WASM Artifact",
+      "operations": [
+        {
+          "objectTypeApiName": "WasmArtifact",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artifactId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactId",
+          "required": true,
+          "typeClasses": []
+        },
+        "compiledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompiledAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isPublished": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPublished",
+          "required": false,
+          "typeClasses": []
+        },
+        "sizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "SizeBytes",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceModule": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceModule",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetTriple": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetTriple",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.compile-wasm-artifact",
+      "status": "ACTIVE"
+    },
+    "expand-pipeline-plan": {
+      "apiName": "expand-pipeline-plan",
+      "description": "Compute the expanded execution plan from a PipelineConfig including parameter substitution, matrix expansion, filter evaluation, and DAG resolution.",
+      "displayName": "Expand Pipeline Plan",
+      "operations": [
+        {
+          "objectTypeApiName": "ExpandedPlan",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "computedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ComputedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "configId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfigId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dagLevels": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DagLevels",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "hasCycles": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "HasCycles",
+          "required": false,
+          "typeClasses": []
+        },
+        "maxParallelism": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "MaxParallelism",
+          "required": true,
+          "typeClasses": []
+        },
+        "planId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanId",
+          "required": true,
+          "typeClasses": []
+        },
+        "sourceConfigId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceConfigId",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalJobs": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "TotalJobs",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.expand-pipeline-plan",
+      "status": "ACTIVE"
+    },
+    "ingest-run-records": {
+      "apiName": "ingest-run-records",
+      "description": "Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs.",
+      "displayName": "Ingest Run Records",
+      "operations": [
+        {
+          "objectTypeApiName": "RunRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "durationSeconds": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DurationSeconds",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "finishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "FinishedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isFlaky": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsFlaky",
+          "required": false,
+          "typeClasses": []
+        },
+        "isSlow": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSlow",
+          "required": false,
+          "typeClasses": []
+        },
+        "planId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PlanId",
+          "required": false,
+          "typeClasses": []
+        },
+        "runId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RunId",
+          "required": true,
+          "typeClasses": []
+        },
+        "startedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "StartedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "status": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Status",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.ingest-run-records",
+      "status": "ACTIVE"
+    },
+    "open-mcp-session": {
+      "apiName": "open-mcp-session",
+      "description": "Initialize a Model Context Protocol session over stdio transport and record tool advertisement.",
+      "displayName": "Open MCP Session",
+      "operations": [
+        {
+          "objectTypeApiName": "McpSession",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "artifactId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactId",
+          "required": false,
+          "typeClasses": []
+        },
+        "closedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ClosedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "openedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OpenedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "protocolVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProtocolVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "sessionId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SessionId",
+          "required": true,
+          "typeClasses": []
+        },
+        "toolCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ToolCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.open-mcp-session",
+      "status": "ACTIVE"
+    },
+    "parse-config-yml": {
+      "apiName": "parse-config-yml",
+      "description": "Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata.",
+      "displayName": "Parse Config YML",
+      "operations": [
+        {
+          "objectTypeApiName": "PipelineConfig",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "configId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfigId",
+          "required": true,
+          "typeClasses": []
+        },
+        "configVersion": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfigVersion",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "jobCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "JobCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "refusalReasons": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RefusalReasons",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourcePath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourcePath",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationId",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationStatus",
+          "required": true,
+          "typeClasses": []
+        },
+        "workflowCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "WorkflowCount",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.parse-config-yml",
+      "status": "ACTIVE"
+    },
+    "validate-config": {
+      "apiName": "validate-config",
+      "description": "Run Kotoba validation rules against a PipelineConfig and produce a ValidationResult with named diagnostics.",
+      "displayName": "Validate Config",
+      "operations": [
+        {
+          "objectTypeApiName": "ValidationResult",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "configId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConfigId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "diagnosticCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "DiagnosticCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "firstDiagnosticCode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FirstDiagnosticCode",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isAccepted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsAccepted",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ValidatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "validationId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.validate-config",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-kumitate under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "ExpandedPlan": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourceConfig",
+          "cardinality": "ONE",
+          "displayName": "sourceConfig",
+          "foreignKeyPropertyApiName": "configId",
+          "linkTypeRid": "ri.PipelineConfig.config-has-plan.ExpandedPlan",
+          "objectTypeApiName": "PipelineConfig",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "runRecords",
+          "cardinality": "MANY",
+          "displayName": "runRecords",
+          "linkTypeRid": "ri.ExpandedPlan.plan-contains-runs.RunRecord",
+          "objectTypeApiName": "RunRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ExpandedPlan",
+        "datasources": [],
+        "description": "The computed execution plan after parameter substitution, matrix expansion, filter evaluation, and DAG resolution.",
+        "displayName": "Expanded Plan",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "planId",
+        "properties": {
+          "computedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ComputedAt",
+            "rid": "ri.ExpandedPlan.computedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "configId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfigId",
+            "rid": "ri.ExpandedPlan.configId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ExpandedPlan.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dagLevels": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DagLevels",
+            "rid": "ri.ExpandedPlan.dagLevels",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ExpandedPlan.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ExpandedPlan.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ExpandedPlan.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "hasCycles": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "HasCycles",
+            "rid": "ri.ExpandedPlan.hasCycles",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "maxParallelism": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "MaxParallelism",
+            "rid": "ri.ExpandedPlan.maxParallelism",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlanId",
+            "rid": "ri.ExpandedPlan.planId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceConfigId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceConfigId",
+            "rid": "ri.ExpandedPlan.sourceConfigId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "totalJobs": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "TotalJobs",
+            "rid": "ri.ExpandedPlan.totalJobs",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ExpandedPlan.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ExpandedPlan.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ExpandedPlan",
+        "status": "ACTIVE",
+        "titleProperty": "planId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "McpSession": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "servingArtifact",
+          "cardinality": "ONE",
+          "displayName": "servingArtifact",
+          "foreignKeyPropertyApiName": "artifactId",
+          "linkTypeRid": "ri.WasmArtifact.wasm-artifact-serves-session.McpSession",
+          "objectTypeApiName": "WasmArtifact",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "McpSession",
+        "datasources": [],
+        "description": "A Model Context Protocol session state for the kumitate stdio transport.",
+        "displayName": "MCP Session",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "sessionId",
+        "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.McpSession.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "closedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ClosedAt",
+            "rid": "ri.McpSession.closedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.McpSession.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.McpSession.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.McpSession.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.McpSession.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.McpSession.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "openedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "OpenedAt",
+            "rid": "ri.McpSession.openedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "protocolVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProtocolVersion",
+            "rid": "ri.McpSession.protocolVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sessionId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SessionId",
+            "rid": "ri.McpSession.sessionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "toolCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ToolCount",
+            "rid": "ri.McpSession.toolCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.McpSession.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.McpSession.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.McpSession",
+        "status": "ACTIVE",
+        "titleProperty": "sessionId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PipelineConfig": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "expandedPlans",
+          "cardinality": "MANY",
+          "displayName": "expandedPlans",
+          "linkTypeRid": "ri.PipelineConfig.config-has-plan.ExpandedPlan",
+          "objectTypeApiName": "ExpandedPlan",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validationResults",
+          "cardinality": "MANY",
+          "displayName": "validationResults",
+          "linkTypeRid": "ri.PipelineConfig.config-has-validation.ValidationResult",
+          "objectTypeApiName": "ValidationResult",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referencedConfig",
+          "cardinality": "ONE",
+          "displayName": "referencedConfig",
+          "foreignKeyPropertyApiName": "validationId",
+          "linkTypeRid": "ri.ValidationResult.validation-refers-to-config.PipelineConfig",
+          "objectTypeApiName": "ValidationResult",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PipelineConfig",
+        "datasources": [],
+        "description": "A parsed CircleCI 2.1 config.yml document with validation status and structural metadata.",
+        "displayName": "Pipeline Configuration",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "configId",
+        "properties": {
+          "configId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfigId",
+            "rid": "ri.PipelineConfig.configId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "configVersion": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfigVersion",
+            "rid": "ri.PipelineConfig.configVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PipelineConfig.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PipelineConfig.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PipelineConfig.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PipelineConfig.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "jobCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "JobCount",
+            "rid": "ri.PipelineConfig.jobCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "refusalReasons": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RefusalReasons",
+            "rid": "ri.PipelineConfig.refusalReasons",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourcePath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourcePath",
+            "rid": "ri.PipelineConfig.sourcePath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PipelineConfig.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PipelineConfig.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationId",
+            "rid": "ri.PipelineConfig.validationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationStatus",
+            "rid": "ri.PipelineConfig.validationStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "workflowCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "WorkflowCount",
+            "rid": "ri.PipelineConfig.workflowCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PipelineConfig",
+        "status": "ACTIVE",
+        "titleProperty": "configId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "RunRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sourcePlan",
+          "cardinality": "ONE",
+          "displayName": "sourcePlan",
+          "foreignKeyPropertyApiName": "planId",
+          "linkTypeRid": "ri.ExpandedPlan.plan-contains-runs.RunRecord",
+          "objectTypeApiName": "ExpandedPlan",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "RunRecord",
+        "datasources": [],
+        "description": "A single pipeline or workflow run imported from CircleCI API v2 items or kumitate.runs.v1 format.",
+        "displayName": "Run Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "runId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.RunRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "durationSeconds": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DurationSeconds",
+            "rid": "ri.RunRecord.durationSeconds",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.RunRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.RunRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "finishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "FinishedAt",
+            "rid": "ri.RunRecord.finishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.RunRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isFlaky": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsFlaky",
+            "rid": "ri.RunRecord.isFlaky",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isSlow": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSlow",
+            "rid": "ri.RunRecord.isSlow",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "planId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlanId",
+            "rid": "ri.RunRecord.planId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "runId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RunId",
+            "rid": "ri.RunRecord.runId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "startedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "StartedAt",
+            "rid": "ri.RunRecord.startedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "status": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Status",
+            "rid": "ri.RunRecord.status",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.RunRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.RunRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.RunRecord",
+        "status": "ACTIVE",
+        "titleProperty": "runId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ValidationResult": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "validatedConfig",
+          "cardinality": "ONE",
+          "displayName": "validatedConfig",
+          "foreignKeyPropertyApiName": "configId",
+          "linkTypeRid": "ri.PipelineConfig.config-has-validation.ValidationResult",
+          "objectTypeApiName": "PipelineConfig",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "referringValidations",
+          "cardinality": "MANY",
+          "displayName": "referringValidations",
+          "linkTypeRid": "ri.ValidationResult.validation-refers-to-config.PipelineConfig",
+          "objectTypeApiName": "PipelineConfig",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ValidationResult",
+        "datasources": [],
+        "description": "The outcome of Kotoba config validation including accepted or refused diagnostics.",
+        "displayName": "Validation Result",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "validationId",
+        "properties": {
+          "configId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ConfigId",
+            "rid": "ri.ValidationResult.configId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ValidationResult.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "diagnosticCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "DiagnosticCount",
+            "rid": "ri.ValidationResult.diagnosticCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ValidationResult.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ValidationResult.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "firstDiagnosticCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "FirstDiagnosticCode",
+            "rid": "ri.ValidationResult.firstDiagnosticCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ValidationResult.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isAccepted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsAccepted",
+            "rid": "ri.ValidationResult.isAccepted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ValidationResult.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ValidatedAt",
+            "rid": "ri.ValidationResult.validatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ValidationResult.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationId",
+            "rid": "ri.ValidationResult.validationId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ValidationResult",
+        "status": "ACTIVE",
+        "titleProperty": "validationId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "WasmArtifact": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "sessions",
+          "cardinality": "MANY",
+          "displayName": "sessions",
+          "linkTypeRid": "ri.WasmArtifact.wasm-artifact-serves-session.McpSession",
+          "objectTypeApiName": "McpSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "WasmArtifact",
+        "datasources": [],
+        "description": "A compiled Kotoba WASM binary with provenance and publication metadata for browser or native execution.",
+        "displayName": "WASM Artifact",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "artifactId",
+        "properties": {
+          "artifactId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactId",
+            "rid": "ri.WasmArtifact.artifactId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compiledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompiledAt",
+            "rid": "ri.WasmArtifact.compiledAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.WasmArtifact.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.WasmArtifact.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.WasmArtifact.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.WasmArtifact.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isPublished": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsPublished",
+            "rid": "ri.WasmArtifact.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SizeBytes",
+            "rid": "ri.WasmArtifact.sizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceModule": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceModule",
+            "rid": "ri.WasmArtifact.sourceModule",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetTriple": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetTriple",
+            "rid": "ri.WasmArtifact.targetTriple",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.WasmArtifact.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.WasmArtifact.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.WasmArtifact",
+        "status": "ACTIVE",
+        "titleProperty": "artifactId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiKumitate",
+    "description": "Models CircleCI-compatible pipeline configuration parsing, plan expansion, run aggregation, and validation artifacts for the kumitate dapp.",
+    "displayName": "Kumitate Pipeline Planning Ontology",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-kumitate-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
