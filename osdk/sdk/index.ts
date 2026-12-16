@@ -13,7 +13,9 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   ExpandedPlan,
+  RepositoryAnchor,
   McpSession,
+  SekaiShushuDomain,
   PipelineConfig,
   RunRecord,
   ValidationResult,

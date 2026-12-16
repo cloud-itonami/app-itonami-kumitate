@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { ExpandedPlan } from './ExpandedPlan.js';
 import type { McpSession } from './McpSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,20 +19,26 @@ import type {
 export namespace WasmArtifact {
   export type PropertyKeys =
     | 'artifactId'
+    | 'artifactPath'
+    | 'canonicalTargetId'
     | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isPublished'
-    | 'sizeBytes'
-    | 'sourceModule'
-    | 'targetTriple'
+    | 'isBrowserReady'
+    | 'ontologyVerificationState'
+    | 'provenanceHash'
+    | 'publicationHash'
+    | 'repositoryAnchorId'
+    | 'sessionId'
+    | 'sourceHash'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: McpSession.ObjectSet;
+    readonly servingSession: $SingleLinkAccessor<McpSession>;
+    readonly supportedPlans: ExpandedPlan.ObjectSet;
   }
 
   export interface Props {
@@ -41,6 +48,18 @@ export namespace WasmArtifact {
      *   display name: 'ArtifactId'
      */
     readonly artifactId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactPath'
+     */
+    readonly artifactPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +93,45 @@ export namespace WasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'IsPublished'
+     *   display name: 'IsBrowserReady'
      */
-    readonly isPublished: $PropType['boolean'] | undefined;
+    readonly isBrowserReady: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SizeBytes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sizeBytes: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceModule'
+     *   display name: 'ProvenanceHash'
      */
-    readonly sourceModule: $PropType['string'] | undefined;
+    readonly provenanceHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetTriple'
+     *   display name: 'PublicationHash'
      */
-    readonly targetTriple: $PropType['string'] | undefined;
+    readonly publicationHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SessionId'
+     */
+    readonly sessionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceHash'
+     */
+    readonly sourceHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +174,7 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     strictProps: WasmArtifact.StrictProps;
     requiredProps: 'artifactId';
     apiName: 'WasmArtifact';
-    description: 'A compiled Kotoba WASM binary with provenance and publication metadata for browser or native execution.';
+    description: 'A compiled Kotoba WASM module used for browser-side pipeline computation with zero external communication.';
     displayName: 'WASM Artifact';
     icon: {
       type: 'blueprint';
@@ -146,13 +183,14 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<McpSession, true>;
+      servingSession: $ObjectMetadata.Link<McpSession, false>;
+      supportedPlans: $ObjectMetadata.Link<ExpandedPlan, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'artifactId';
@@ -164,6 +202,18 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
        *   display name: 'ArtifactId'
        */
       artifactId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactPath'
+       */
+      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +247,45 @@ export interface WasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsPublished'
+       *   display name: 'IsBrowserReady'
        */
-      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isBrowserReady: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SizeBytes'
+       *   display name: 'OntologyVerificationState'
        */
-      sizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceModule'
+       *   display name: 'ProvenanceHash'
        */
-      sourceModule: $PropertyDef<'string', 'nullable', 'single'>;
+      provenanceHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetTriple'
+       *   display name: 'PublicationHash'
        */
-      targetTriple: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SessionId'
+       */
+      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceHash'
+       */
+      sourceHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace ingestRunRecords {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,12 +41,6 @@ export namespace ingestRunRecords {
       nullable: false;
       type: 'string';
     };
-    finishedAt: {
-      displayName: 'FinishedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
@@ -53,14 +53,32 @@ export namespace ingestRunRecords {
       nullable: true;
       type: 'boolean';
     };
-    isSlow: {
-      displayName: 'IsSlow';
+    jobName: {
+      displayName: 'JobName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    pipelineId: {
+      displayName: 'PipelineId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     planId: {
       displayName: 'PlanId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -71,16 +89,10 @@ export namespace ingestRunRecords {
       nullable: false;
       type: 'string';
     };
-    startedAt: {
-      displayName: 'StartedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
-    };
     status: {
       displayName: 'Status';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -95,12 +107,20 @@ export namespace ingestRunRecords {
       nullable: false;
       type: 'string';
     };
+    workflowId: {
+      displayName: 'WorkflowId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
   };
 
   /**
-   * Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs.
+   * Import CircleCI API v2 run items (kumitate.runs.v1) and associated JUnit XML into the ontology for aggregation.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly durationSeconds?: ActionParam.PrimitiveType<'double'> | null;
@@ -109,31 +129,35 @@ export namespace ingestRunRecords {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly finishedAt: ActionParam.PrimitiveType<'timestamp'>;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isFlaky?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly isSlow?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly jobName: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pipelineId: ActionParam.PrimitiveType<'string'>;
 
     readonly planId?: ActionParam.PrimitiveType<'string'> | null;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly runId: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly status?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly workflowId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs.
+     * Import CircleCI API v2 run items (kumitate.runs.v1) and associated JUnit XML into the ontology for aggregation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: ingestRunRecords.Params,
@@ -148,31 +172,34 @@ export namespace ingestRunRecords {
 }
 
 /**
- * Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs.
+ * Import CircleCI API v2 run items (kumitate.runs.v1) and associated JUnit XML into the ontology for aggregation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"double">} [durationSeconds]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} finishedAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isFlaky]
- * @param {ActionParam.PrimitiveType<"boolean">} [isSlow]
+ * @param {ActionParam.PrimitiveType<"string">} jobName
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} pipelineId
  * @param {ActionParam.PrimitiveType<"string">} [planId]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"string">} runId
- * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
- * @param {ActionParam.PrimitiveType<"string">} status
+ * @param {ActionParam.PrimitiveType<"string">} [status]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
+ * @param {ActionParam.PrimitiveType<"string">} workflowId
  */
 export interface ingestRunRecords extends ActionDefinition<ingestRunRecords.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'ingestRunRecords';
-    description: 'Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs.';
+    description: 'Import CircleCI API v2 run items (kumitate.runs.v1) and associated JUnit XML into the ontology for aggregation.';
     displayName: 'Ingest Run Records';
     modifiedEntities: {
       RunRecord: {

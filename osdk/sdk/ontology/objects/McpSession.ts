@@ -17,37 +17,33 @@ import type {
 
 export namespace McpSession {
   export type PropertyKeys =
-    | 'artifactId'
-    | 'closedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
+    | 'lastHeartbeat'
+    | 'ontologyVerificationState'
     | 'openedAt'
-    | 'protocolVersion'
+    | 'repositoryAnchorId'
     | 'sessionId'
     | 'toolCount'
+    | 'transportType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servingArtifact: $SingleLinkAccessor<WasmArtifact>;
+    readonly exposedArtifacts: WasmArtifact.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ClosedAt'
-     */
-    readonly closedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -81,15 +77,27 @@ export namespace McpSession {
     /**
      *   property status: active
      *
+     *   display name: 'LastHeartbeat'
+     */
+    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OpenedAt'
      */
     readonly openedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProtocolVersion'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly protocolVersion: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +110,12 @@ export namespace McpSession {
      *   display name: 'ToolCount'
      */
     readonly toolCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TransportType'
+     */
+    readonly transportType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +158,7 @@ export interface McpSession extends $ObjectTypeDefinition {
     strictProps: McpSession.StrictProps;
     requiredProps: 'sessionId';
     apiName: 'McpSession';
-    description: 'A Model Context Protocol session state for the kumitate stdio transport.';
+    description: 'An active Model Context Protocol session for Kotoba stdio-based tool invocation.';
     displayName: 'MCP Session';
     icon: {
       type: 'blueprint';
@@ -153,13 +167,13 @@ export interface McpSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servingArtifact: $ObjectMetadata.Link<WasmArtifact, false>;
+      exposedArtifacts: $ObjectMetadata.Link<WasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'sessionId';
@@ -168,15 +182,9 @@ export interface McpSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ClosedAt'
-       */
-      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,15 +218,27 @@ export interface McpSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'LastHeartbeat'
+       */
+      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OpenedAt'
        */
       openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProtocolVersion'
+       *   display name: 'RepositoryAnchorId'
        */
-      protocolVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,6 +251,12 @@ export interface McpSession extends $ObjectTypeDefinition {
        *   display name: 'ToolCount'
        */
       toolCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TransportType'
+       */
+      transportType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -6,117 +6,137 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-kumitate")
   (:iri-base "https://itonami.cloud/ns/kumitate-pipeline-planning#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :kumitate-pipeline-planning/PipelineConfig
     (:extends [:kotoba/Resource])
-    (:implements [:kumitate-pipeline-planning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumitate-pipeline-planning/configId)
-    (:required [:kumitate-pipeline-planning/configId :kumitate-pipeline-planning/sourcePath :kumitate-pipeline-planning/configVersion :kumitate-pipeline-planning/validationStatus :kumitate-pipeline-planning/refusalReasons :kumitate-pipeline-planning/jobCount :kumitate-pipeline-planning/workflowCount :kumitate-pipeline-planning/validationId])
-    (:invariant "A config is accepted only when zero diagnostics with severity error are emitted; any duplicate key, unknown alias, or cycle in requires grap")
-    (:meaning "Enforces structural and semantic rules on CircleCI 2.1 config documents, emitting named diagnostics for accepted or refused outcomes."))
+    (:required [:kumitate-pipeline-planning/configId :kumitate-pipeline-planning/sourceFilename :kumitate-pipeline-planning/configVersion :kumitate-pipeline-planning/jobCount :kumitate-pipeline-planning/workflowCount :kumitate-pipeline-planning/hasOrbs :kumitate-pipeline-planning/parsedAt])
+    (:invariant "A configuration is accepted only if all jobs, workflows, orbs, parameters, and requires references resolve without cycles or unknown identif")
+    (:meaning "Validates CircleCI v2.1 configuration structure and semantics, producing named rejection reasons for refused configs."))
 
   (class :kumitate-pipeline-planning/ExpandedPlan
     (:extends [:kotoba/Resource])
-    (:implements [:kumitate-pipeline-planning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumitate-pipeline-planning/planId)
-    (:required [:kumitate-pipeline-planning/planId :kumitate-pipeline-planning/sourceConfigId :kumitate-pipeline-planning/totalJobs :kumitate-pipeline-planning/maxParallelism :kumitate-pipeline-planning/dagLevels :kumitate-pipeline-planning/hasCycles :kumitate-pipeline-planning/computedAt :kumitate-pipeline-planning/configId])
-    (:invariant "The expanded plan must be acyclic; if a cycle is detected the expansion halts and reports the cycle path as a named diagnostic.")
-    (:meaning "Computes the full execution plan by substituting parameters, expanding matrices, evaluating when/unless and branch/tag filters, and resolvin"))
-
-  (class :kumitate-pipeline-planning/RunRecord
-    (:extends [:kotoba/Resource])
-    (:implements [:kumitate-pipeline-planning/DomainGovernedArtifact])
-    (:primary-key :kumitate-pipeline-planning/runId)
-    (:required [:kumitate-pipeline-planning/runId :kumitate-pipeline-planning/status :kumitate-pipeline-planning/startedAt :kumitate-pipeline-planning/finishedAt :kumitate-pipeline-planning/durationSeconds :kumitate-pipeline-planning/isFlaky :kumitate-pipeline-planning/isSlow :kumitate-pipeline-planning/planId])
-    (:invariant "A run is classified as flaky only when it has at least one success and one failure across repeated executions of the same job name.")
-    (:meaning "Reads run records from API v2 items or kumitate.runs.v1 and JUnit XML, then classifies runs as failed, flaky, or slow based on configurable"))
+    (:required [:kumitate-pipeline-planning/planId :kumitate-pipeline-planning/sourceConfigId :kumitate-pipeline-planning/expandedJobCount :kumitate-pipeline-planning/maxParallelism :kumitate-pipeline-planning/dagDepth :kumitate-pipeline-planning/hasCycles :kumitate-pipeline-planning/computedAt :kumitate-pipeline-planning/configId :kumitate-pipeline-planning/artifactId])
+    (:invariant "Expansion is deterministic: given the same config and parameters, the expanded plan and parallelism levels are identical across all executio")
+    (:meaning "Computes the expanded pipeline plan from a validated configuration through parameter substitution, matrix expansion, and DAG level assignmen"))
 
   (class :kumitate-pipeline-planning/ValidationResult
     (:extends [:kotoba/Resource])
-    (:implements [:kumitate-pipeline-planning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumitate-pipeline-planning/validationId)
-    (:required [:kumitate-pipeline-planning/validationId :kumitate-pipeline-planning/configId :kumitate-pipeline-planning/isAccepted :kumitate-pipeline-planning/diagnosticCount :kumitate-pipeline-planning/firstDiagnosticCode :kumitate-pipeline-planning/validatedAt])
-    (:invariant "A session must complete the initialize/initialized handshake before any tool call is accepted; unknown methods return a structured error res")
-    (:meaning "Manages the stdio-based Model Context Protocol session lifecycle including initialize, initialized handshake, tool listing, and call dispatc"))
+    (:required [:kumitate-pipeline-planning/validationId :kumitate-pipeline-planning/sourceConfigId :kumitate-pipeline-planning/isAccepted :kumitate-pipeline-planning/rejectionCount :kumitate-pipeline-planning/validatedAt :kumitate-pipeline-planning/configId])
+    (:invariant "Aggregation operates purely on local data with zero external network calls; results are reproducible from the stored run records alone.")
+    (:meaning "Aggregates imported run records and JUnit XML to identify failures, flaky tests, and slow jobs."))
 
-  (class :kumitate-pipeline-planning/McpSession
+  (class :kumitate-pipeline-planning/RunRecord
     (:extends [:kotoba/Resource])
-    (:implements [:kumitate-pipeline-planning/DomainGovernedArtifact])
-    (:primary-key :kumitate-pipeline-planning/sessionId)
-    (:required [:kumitate-pipeline-planning/sessionId :kumitate-pipeline-planning/protocolVersion :kumitate-pipeline-planning/toolCount :kumitate-pipeline-planning/isActive :kumitate-pipeline-planning/openedAt :kumitate-pipeline-planning/closedAt :kumitate-pipeline-planning/artifactId])
-    (:invariant "An artifact is marked published only when its provenance file and publication file both exist and reference the same artifactId.")
-    (:meaning "Compiles Kotoba namespaces to WASM via amu selfhost root compiler and records provenance and publication metadata for browser Worker or nati"))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kumitate-pipeline-planning/runId)
+    (:required [:kumitate-pipeline-planning/runId :kumitate-pipeline-planning/pipelineId :kumitate-pipeline-planning/workflowId :kumitate-pipeline-planning/jobName :kumitate-pipeline-planning/status :kumitate-pipeline-planning/durationSeconds :kumitate-pipeline-planning/isFlaky :kumitate-pipeline-planning/planId])
+    (:invariant "The compiled artifact is self-contained with zero external dependencies and produces identical results to the native Kotoba runtime.")
+    (:meaning "Compiles Kotoba source into WASM for browser Worker execution using only amu selfhost root compiler."))
 
   (class :kumitate-pipeline-planning/WasmArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:kumitate-pipeline-planning/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :kumitate-pipeline-planning/artifactId)
-    (:required [:kumitate-pipeline-planning/artifactId :kumitate-pipeline-planning/sourceModule :kumitate-pipeline-planning/targetTriple :kumitate-pipeline-planning/sizeBytes :kumitate-pipeline-planning/isPublished :kumitate-pipeline-planning/compiledAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A compiled Kotoba WASM binary with provenance and publication metadata for browser or native execution."))
+    (:required [:kumitate-pipeline-planning/artifactId :kumitate-pipeline-planning/artifactPath :kumitate-pipeline-planning/sourceHash :kumitate-pipeline-planning/provenanceHash :kumitate-pipeline-planning/publicationHash :kumitate-pipeline-planning/isBrowserReady :kumitate-pipeline-planning/compiledAt :kumitate-pipeline-planning/sessionId])
+    (:invariant "Each MCP session maintains isolated state; tool calls are stateless with respect to other sessions and produce no side effects outside the s")
+    (:meaning "Bridges Kotoba stdio MCP sessions to expose pipeline planning tools for agent invocation."))
 
-  (relation :kumitate-pipeline-planning/configHasPlan
-    (:from :kumitate-pipeline-planning/PipelineConfig)
-    (:to :kumitate-pipeline-planning/ExpandedPlan)
-    (:foreign-key :kumitate-pipeline-planning/configId))
+  (class :kumitate-pipeline-planning/McpSession
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :kumitate-pipeline-planning/sessionId)
+    (:required [:kumitate-pipeline-planning/sessionId :kumitate-pipeline-planning/transportType :kumitate-pipeline-planning/isActive :kumitate-pipeline-planning/toolCount :kumitate-pipeline-planning/openedAt :kumitate-pipeline-planning/lastHeartbeat])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An active Model Context Protocol session for Kotoba stdio-based tool invocation."))
 
   (relation :kumitate-pipeline-planning/configHasValidation
     (:from :kumitate-pipeline-planning/PipelineConfig)
     (:to :kumitate-pipeline-planning/ValidationResult)
     (:foreign-key :kumitate-pipeline-planning/configId))
 
-  (relation :kumitate-pipeline-planning/planContainsRuns
+  (relation :kumitate-pipeline-planning/configExpandsToPlan
+    (:from :kumitate-pipeline-planning/PipelineConfig)
+    (:to :kumitate-pipeline-planning/ExpandedPlan)
+    (:foreign-key :kumitate-pipeline-planning/configId))
+
+  (relation :kumitate-pipeline-planning/planContainsRunRecords
     (:from :kumitate-pipeline-planning/ExpandedPlan)
     (:to :kumitate-pipeline-planning/RunRecord)
     (:foreign-key :kumitate-pipeline-planning/planId))
 
-  (relation :kumitate-pipeline-planning/wasmArtifactServesSession
+  (relation :kumitate-pipeline-planning/wasmArtifactSupportsPlan
     (:from :kumitate-pipeline-planning/WasmArtifact)
-    (:to :kumitate-pipeline-planning/McpSession)
+    (:to :kumitate-pipeline-planning/ExpandedPlan)
     (:foreign-key :kumitate-pipeline-planning/artifactId))
 
-  (relation :kumitate-pipeline-planning/validationRefersToConfig
-    (:from :kumitate-pipeline-planning/ValidationResult)
-    (:to :kumitate-pipeline-planning/PipelineConfig)
-    (:foreign-key :kumitate-pipeline-planning/validationId))
+  (relation :kumitate-pipeline-planning/mcpSessionExposesArtifact
+    (:from :kumitate-pipeline-planning/McpSession)
+    (:to :kumitate-pipeline-planning/WasmArtifact)
+    (:foreign-key :kumitate-pipeline-planning/sessionId))
+
+  (cross-relation :kumitate-pipeline-planning/kumitatePipelinePlanningToRepositoryAnchor
+    (:from :kumitate-pipeline-planning/PipelineConfig)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :kumitate-pipeline-planning/repositoryAnchorId))
+
+  (cross-relation :kumitate-pipeline-planning/kumitatePipelinePlanningToCanonicalParent
+    (:from :kumitate-pipeline-planning/PipelineConfig)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :kumitate-pipeline-planning/canonicalTargetId))
 
   (action :kumitate-pipeline-planning/parse-config-yml
     (:target :kumitate-pipeline-planning/PipelineConfig)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata."))
-
-  (action :kumitate-pipeline-planning/expand-pipeline-plan
-    (:target :kumitate-pipeline-planning/ExpandedPlan)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Compute the expanded execution plan from a PipelineConfig including parameter substitution, matrix expansion, filter evaluation, and DAG resolution."))
+    (:meaning "Parse a CircleCI v2.1 config.yml file into a PipelineConfig object, extracting jobs, workflows, orbs, and parameters."))
 
   (action :kumitate-pipeline-planning/validate-config
     (:target :kumitate-pipeline-planning/ValidationResult)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Run Kotoba validation rules against a PipelineConfig and produce a ValidationResult with named diagnostics."))
+    (:meaning "Run validation against a PipelineConfig, producing named rejection reasons for refused configurations or confirming acceptance."))
+
+  (action :kumitate-pipeline-planning/expand-pipeline-plan
+    (:target :kumitate-pipeline-planning/ExpandedPlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compute the full expanded plan from a validated PipelineConfig including parameter substitution, matrix expansion, DAG resolution, and level assignment."))
 
   (action :kumitate-pipeline-planning/ingest-run-records
     (:target :kumitate-pipeline-planning/RunRecord)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs."))
+    (:meaning "Import CircleCI API v2 run items (kumitate.runs.v1) and associated JUnit XML into the ontology for aggregation."))
 
   (action :kumitate-pipeline-planning/compile-wasm-artifact
     (:target :kumitate-pipeline-planning/WasmArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata."))
+    (:meaning "Compile Kotoba source modules into a browser-ready WASM artifact using amu selfhost root compiler."))
 
   (action :kumitate-pipeline-planning/open-mcp-session
     (:target :kumitate-pipeline-planning/McpSession)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Initialize a Model Context Protocol session over stdio transport and record tool advertisement."))
+    (:meaning "Open a new Model Context Protocol session over stdio transport for Kotoba tool invocation."))
 
 )

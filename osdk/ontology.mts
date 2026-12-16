@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-kumitate under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,23 +128,25 @@ export const objPipelineConfig = defineObject({
   apiName: "PipelineConfig",
   displayName: "Pipeline Configuration",
   pluralDisplayName: "Pipeline Configurations",
-  description: "A parsed CircleCI 2.1 config.yml document with validation status and structural metadata.",
+  description: "A parsed CircleCI v2.1 config.yml representation used for pipeline planning and expansion.",
   primaryKeyPropertyApiName: "configId",
   titlePropertyApiName: "configId",
   implementsInterfaces: interfaceMapping,
   properties: {
     configId: str(),
-    sourcePath: str(),
+    sourceFilename: str(),
     configVersion: str(),
-    validationStatus: str(),
-    refusalReasons: str(),
     jobCount: int(),
     workflowCount: int(),
-    validationId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    hasOrbs: bool(),
+    parsedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,51 +154,29 @@ export const objPipelineConfig = defineObject({
 
 export const objExpandedPlan = defineObject({
   apiName: "ExpandedPlan",
-  displayName: "Expanded Plan",
-  pluralDisplayName: "Expanded Plans",
-  description: "The computed execution plan after parameter substitution, matrix expansion, filter evaluation, and DAG resolution.",
+  displayName: "Expanded Pipeline Plan",
+  pluralDisplayName: "Expanded Pipeline Plans",
+  description: "The computed pipeline plan after parameter substitution, matrix expansion, DAG resolution, and level assignment.",
   primaryKeyPropertyApiName: "planId",
   titlePropertyApiName: "planId",
   implementsInterfaces: interfaceMapping,
   properties: {
     planId: str(),
     sourceConfigId: str(),
-    totalJobs: int(),
+    expandedJobCount: int(),
     maxParallelism: int(),
-    dagLevels: int(),
+    dagDepth: int(),
     hasCycles: bool(),
     computedAt: ts(),
     configId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objRunRecord = defineObject({
-  apiName: "RunRecord",
-  displayName: "Run Record",
-  pluralDisplayName: "Run Records",
-  description: "A single pipeline or workflow run imported from CircleCI API v2 items or kumitate.runs.v1 format.",
-  primaryKeyPropertyApiName: "runId",
-  titlePropertyApiName: "runId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    runId: str(),
-    status: str(),
-    startedAt: ts(),
-    finishedAt: ts(),
-    durationSeconds: dbl(),
-    isFlaky: bool(),
-    isSlow: bool(),
-    planId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    artifactId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -162,46 +186,53 @@ export const objValidationResult = defineObject({
   apiName: "ValidationResult",
   displayName: "Validation Result",
   pluralDisplayName: "Validation Results",
-  description: "The outcome of Kotoba config validation including accepted or refused diagnostics.",
+  description: "Outcome of config validation including named rejection reasons for refused configurations.",
   primaryKeyPropertyApiName: "validationId",
   titlePropertyApiName: "validationId",
   implementsInterfaces: interfaceMapping,
   properties: {
     validationId: str(),
-    configId: str(),
+    sourceConfigId: str(),
     isAccepted: bool(),
-    diagnosticCount: int(),
-    firstDiagnosticCode: str(),
+    rejectionCount: int(),
     validatedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    configId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objMcpSession = defineObject({
-  apiName: "McpSession",
-  displayName: "MCP Session",
-  pluralDisplayName: "MCP Sessions",
-  description: "A Model Context Protocol session state for the kumitate stdio transport.",
-  primaryKeyPropertyApiName: "sessionId",
-  titlePropertyApiName: "sessionId",
+export const objRunRecord = defineObject({
+  apiName: "RunRecord",
+  displayName: "Run Record",
+  pluralDisplayName: "Run Records",
+  description: "A single CircleCI API v2 run item (kumitate.runs.v1) used for failure, flaky, and slow aggregation.",
+  primaryKeyPropertyApiName: "runId",
+  titlePropertyApiName: "runId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    sessionId: str(),
-    protocolVersion: str(),
-    toolCount: int(),
-    isActive: bool(),
-    openedAt: ts(),
-    closedAt: ts(),
-    artifactId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    runId: str(),
+    pipelineId: str(),
+    workflowId: str(),
+    jobName: str(),
+    status: str(),
+    durationSeconds: dbl(),
+    isFlaky: bool(),
+    planId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -211,28 +242,83 @@ export const objWasmArtifact = defineObject({
   apiName: "WasmArtifact",
   displayName: "WASM Artifact",
   pluralDisplayName: "WASM Artifacts",
-  description: "A compiled Kotoba WASM binary with provenance and publication metadata for browser or native execution.",
+  description: "A compiled Kotoba WASM module used for browser-side pipeline computation with zero external communication.",
   primaryKeyPropertyApiName: "artifactId",
   titlePropertyApiName: "artifactId",
   implementsInterfaces: interfaceMapping,
   properties: {
     artifactId: str(),
-    sourceModule: str(),
-    targetTriple: str(),
-    sizeBytes: int(),
-    isPublished: bool(),
+    artifactPath: str(),
+    sourceHash: str(),
+    provenanceHash: str(),
+    publicationHash: str(),
+    isBrowserReady: bool(),
     compiledAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sessionId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkConfigHasPlan = defineLink({
-  apiName: "configHasPlan",
+export const objMcpSession = defineObject({
+  apiName: "McpSession",
+  displayName: "MCP Session",
+  pluralDisplayName: "MCP Sessions",
+  description: "An active Model Context Protocol session for Kotoba stdio-based tool invocation.",
+  primaryKeyPropertyApiName: "sessionId",
+  titlePropertyApiName: "sessionId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    sessionId: str(),
+    transportType: str(),
+    isActive: bool(),
+    toolCount: int(),
+    openedAt: ts(),
+    lastHeartbeat: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const linkConfigHasValidation = defineLink({
+  apiName: "configHasValidation",
+  one: {
+    object: objPipelineConfig,
+    metadata: {
+      apiName: "validationResults",
+      displayName: "validationResults",
+      pluralDisplayName: "validationResults",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objValidationResult,
+    metadata: {
+      apiName: "sourceConfig",
+      displayName: "sourceConfig",
+      pluralDisplayName: "sourceConfig",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "configId",
+});
+
+export const linkConfigExpandsToPlan = defineLink({
+  apiName: "configExpandsToPlan",
   one: {
     object: objPipelineConfig,
     metadata: {
@@ -254,31 +340,8 @@ export const linkConfigHasPlan = defineLink({
   manyForeignKeyProperty: "configId",
 });
 
-export const linkConfigHasValidation = defineLink({
-  apiName: "configHasValidation",
-  one: {
-    object: objPipelineConfig,
-    metadata: {
-      apiName: "validationResults",
-      displayName: "validationResults",
-      pluralDisplayName: "validationResults",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objValidationResult,
-    metadata: {
-      apiName: "validatedConfig",
-      displayName: "validatedConfig",
-      pluralDisplayName: "validatedConfig",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "configId",
-});
-
-export const linkPlanContainsRuns = defineLink({
-  apiName: "planContainsRuns",
+export const linkPlanContainsRunRecords = defineLink({
+  apiName: "planContainsRunRecords",
   one: {
     object: objExpandedPlan,
     metadata: {
@@ -300,63 +363,128 @@ export const linkPlanContainsRuns = defineLink({
   manyForeignKeyProperty: "planId",
 });
 
-export const linkWasmArtifactServesSession = defineLink({
-  apiName: "wasmArtifactServesSession",
+export const linkWasmArtifactSupportsPlan = defineLink({
+  apiName: "wasmArtifactSupportsPlan",
   one: {
     object: objWasmArtifact,
     metadata: {
-      apiName: "sessions",
-      displayName: "sessions",
-      pluralDisplayName: "sessions",
+      apiName: "supportedPlans",
+      displayName: "supportedPlans",
+      pluralDisplayName: "supportedPlans",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objMcpSession,
+    object: objExpandedPlan,
     metadata: {
-      apiName: "servingArtifact",
-      displayName: "servingArtifact",
-      pluralDisplayName: "servingArtifact",
+      apiName: "computingArtifact",
+      displayName: "computingArtifact",
+      pluralDisplayName: "computingArtifact",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "artifactId",
 });
 
-export const linkValidationRefersToConfig = defineLink({
-  apiName: "validationRefersToConfig",
+export const linkMcpSessionExposesArtifact = defineLink({
+  apiName: "mcpSessionExposesArtifact",
   one: {
-    object: objValidationResult,
+    object: objMcpSession,
     metadata: {
-      apiName: "referringValidations",
-      displayName: "referringValidations",
-      pluralDisplayName: "referringValidations",
+      apiName: "exposedArtifacts",
+      displayName: "exposedArtifacts",
+      pluralDisplayName: "exposedArtifacts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWasmArtifact,
+    metadata: {
+      apiName: "servingSession",
+      displayName: "servingSession",
+      pluralDisplayName: "servingSession",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "sessionId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "kumitatePipelinePlanningToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "kumitatePipelinePlanningGovernedRecords",
+      displayName: "kumitatePipelinePlanningGovernedRecords",
+      pluralDisplayName: "kumitatePipelinePlanningGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objPipelineConfig,
     metadata: {
-      apiName: "referencedConfig",
-      displayName: "referencedConfig",
-      pluralDisplayName: "referencedConfig",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "validationId",
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "kumitatePipelinePlanningToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "kumitatePipelinePlanningDomainItems",
+      displayName: "kumitatePipelinePlanningDomainItems",
+      pluralDisplayName: "kumitatePipelinePlanningDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objPipelineConfig,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
 export const actionParseConfigYml = defineCreateObjectAction({
   objectType: objPipelineConfig,
   apiName: "parse-config-yml",
   displayName: "Parse Config YML",
-  description: "Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata.",
+  description: "Parse a CircleCI v2.1 config.yml file into a PipelineConfig object, extracting jobs, workflows, orbs, and parameters.",
   status: "active",
   parameterConfiguration: {
     configId: reqStr(),
-    sourcePath: reqStr(),
+    sourceFilename: reqStr(),
     configVersion: reqStr(),
-    validationStatus: reqStr(),
+    jobCount: reqInt(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionValidateConfig = defineCreateObjectAction({
+  objectType: objValidationResult,
+  apiName: "validate-config",
+  displayName: "Validate Configuration",
+  description: "Run validation against a PipelineConfig, producing named rejection reasons for refused configurations or confirming acceptance.",
+  status: "active",
+  parameterConfiguration: {
+    validationId: reqStr(),
+    sourceConfigId: reqStr(),
+    isAccepted: reqBool(),
+    rejectionCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -369,32 +497,13 @@ export const actionExpandPipelinePlan = defineCreateObjectAction({
   objectType: objExpandedPlan,
   apiName: "expand-pipeline-plan",
   displayName: "Expand Pipeline Plan",
-  description: "Compute the expanded execution plan from a PipelineConfig including parameter substitution, matrix expansion, filter evaluation, and DAG resolution.",
+  description: "Compute the full expanded plan from a validated PipelineConfig including parameter substitution, matrix expansion, DAG resolution, and level assignment.",
   status: "active",
   parameterConfiguration: {
     planId: reqStr(),
     sourceConfigId: reqStr(),
-    totalJobs: reqInt(),
+    expandedJobCount: reqInt(),
     maxParallelism: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionValidateConfig = defineCreateObjectAction({
-  objectType: objValidationResult,
-  apiName: "validate-config",
-  displayName: "Validate Config",
-  description: "Run Kotoba validation rules against a PipelineConfig and produce a ValidationResult with named diagnostics.",
-  status: "active",
-  parameterConfiguration: {
-    validationId: reqStr(),
-    configId: reqStr(),
-    isAccepted: reqBool(),
-    diagnosticCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -407,13 +516,13 @@ export const actionIngestRunRecords = defineCreateObjectAction({
   objectType: objRunRecord,
   apiName: "ingest-run-records",
   displayName: "Ingest Run Records",
-  description: "Import run records from CircleCI API v2 items or kumitate.runs.v1 format and classify flaky or slow runs.",
+  description: "Import CircleCI API v2 run items (kumitate.runs.v1) and associated JUnit XML into the ontology for aggregation.",
   status: "active",
   parameterConfiguration: {
     runId: reqStr(),
-    status: reqStr(),
-    startedAt: reqTs(),
-    finishedAt: reqTs(),
+    pipelineId: reqStr(),
+    workflowId: reqStr(),
+    jobName: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -426,13 +535,13 @@ export const actionCompileWasmArtifact = defineCreateObjectAction({
   objectType: objWasmArtifact,
   apiName: "compile-wasm-artifact",
   displayName: "Compile WASM Artifact",
-  description: "Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata.",
+  description: "Compile Kotoba source modules into a browser-ready WASM artifact using amu selfhost root compiler.",
   status: "active",
   parameterConfiguration: {
     artifactId: reqStr(),
-    sourceModule: reqStr(),
-    targetTriple: reqStr(),
-    sizeBytes: reqInt(),
+    artifactPath: reqStr(),
+    sourceHash: reqStr(),
+    provenanceHash: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -445,13 +554,13 @@ export const actionOpenMcpSession = defineCreateObjectAction({
   objectType: objMcpSession,
   apiName: "open-mcp-session",
   displayName: "Open MCP Session",
-  description: "Initialize a Model Context Protocol session over stdio transport and record tool advertisement.",
+  description: "Open a new Model Context Protocol session over stdio transport for Kotoba tool invocation.",
   status: "active",
   parameterConfiguration: {
     sessionId: reqStr(),
-    protocolVersion: reqStr(),
-    toolCount: reqInt(),
+    transportType: reqStr(),
     isActive: reqBool(),
+    toolCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
