@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PipelineConfig } from './PipelineConfig.js';
 import type { RunRecord } from './RunRecord.js';
+import type { WasmArtifact } from './WasmArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,27 +19,44 @@ import type {
 
 export namespace ExpandedPlan {
   export type PropertyKeys =
+    | 'artifactId'
+    | 'canonicalTargetId'
     | 'computedAt'
     | 'configId'
     | 'createdAt'
-    | 'dagLevels'
+    | 'dagDepth'
     | 'egressPermitted'
     | 'executionMode'
+    | 'expandedJobCount'
     | 'governanceStatus'
     | 'hasCycles'
     | 'maxParallelism'
+    | 'ontologyVerificationState'
     | 'planId'
+    | 'repositoryAnchorId'
     | 'sourceConfigId'
-    | 'totalJobs'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly computingArtifact: $SingleLinkAccessor<WasmArtifact>;
     readonly runRecords: RunRecord.ObjectSet;
     readonly sourceConfig: $SingleLinkAccessor<PipelineConfig>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactId'
+     */
+    readonly artifactId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,9 +78,9 @@ export namespace ExpandedPlan {
     /**
      *   property status: active
      *
-     *   display name: 'DagLevels'
+     *   display name: 'DagDepth'
      */
-    readonly dagLevels: $PropType['integer'] | undefined;
+    readonly dagDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -75,6 +93,12 @@ export namespace ExpandedPlan {
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ExpandedJobCount'
+     */
+    readonly expandedJobCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -96,21 +120,27 @@ export namespace ExpandedPlan {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PlanId'
      */
     readonly planId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'SourceConfigId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sourceConfigId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalJobs'
+     *   display name: 'SourceConfigId'
      */
-    readonly totalJobs: $PropType['integer'] | undefined;
+    readonly sourceConfigId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -153,8 +183,8 @@ export interface ExpandedPlan extends $ObjectTypeDefinition {
     strictProps: ExpandedPlan.StrictProps;
     requiredProps: 'planId';
     apiName: 'ExpandedPlan';
-    description: 'The computed execution plan after parameter substitution, matrix expansion, filter evaluation, and DAG resolution.';
-    displayName: 'Expanded Plan';
+    description: 'The computed pipeline plan after parameter substitution, matrix expansion, DAG resolution, and level assignment.';
+    displayName: 'Expanded Pipeline Plan';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,12 +192,13 @@ export interface ExpandedPlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      computingArtifact: $ObjectMetadata.Link<WasmArtifact, false>;
       runRecords: $ObjectMetadata.Link<RunRecord, true>;
       sourceConfig: $ObjectMetadata.Link<PipelineConfig, false>;
     };
@@ -175,6 +206,18 @@ export interface ExpandedPlan extends $ObjectTypeDefinition {
     primaryKeyApiName: 'planId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactId'
+       */
+      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,9 +239,9 @@ export interface ExpandedPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DagLevels'
+       *   display name: 'DagDepth'
        */
-      dagLevels: $PropertyDef<'integer', 'nullable', 'single'>;
+      dagDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -211,6 +254,12 @@ export interface ExpandedPlan extends $ObjectTypeDefinition {
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ExpandedJobCount'
+       */
+      expandedJobCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -232,21 +281,27 @@ export interface ExpandedPlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PlanId'
        */
       planId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceConfigId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sourceConfigId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalJobs'
+       *   display name: 'SourceConfigId'
        */
-      totalJobs: $PropertyDef<'integer', 'nullable', 'single'>;
+      sourceConfigId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

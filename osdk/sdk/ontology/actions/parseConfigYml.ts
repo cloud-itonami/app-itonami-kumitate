@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace parseConfigYml {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     configId: {
       displayName: 'ConfigId';
       multiplicity: false;
@@ -47,20 +53,38 @@ export namespace parseConfigYml {
       nullable: false;
       type: 'string';
     };
+    hasOrbs: {
+      displayName: 'HasOrbs';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
     jobCount: {
       displayName: 'JobCount';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'integer';
     };
-    refusalReasons: {
-      displayName: 'RefusalReasons';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    sourcePath: {
-      displayName: 'SourcePath';
+    parsedAt: {
+      displayName: 'ParsedAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceFilename: {
+      displayName: 'SourceFilename';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -77,18 +101,6 @@ export namespace parseConfigYml {
       nullable: false;
       type: 'string';
     };
-    validationId: {
-      displayName: 'ValidationId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    validationStatus: {
-      displayName: 'ValidationStatus';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     workflowCount: {
       displayName: 'WorkflowCount';
       multiplicity: false;
@@ -98,9 +110,11 @@ export namespace parseConfigYml {
   };
 
   /**
-   * Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata.
+   * Parse a CircleCI v2.1 config.yml file into a PipelineConfig object, extracting jobs, workflows, orbs, and parameters.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly configId: ActionParam.PrimitiveType<'string'>;
 
     readonly configVersion: ActionParam.PrimitiveType<'string'>;
@@ -113,19 +127,21 @@ export namespace parseConfigYml {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly jobCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly hasOrbs?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly refusalReasons?: ActionParam.PrimitiveType<'string'> | null;
+    readonly jobCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly sourcePath: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parsedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceFilename: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly validationId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly validationStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly workflowCount?: ActionParam.PrimitiveType<'integer'> | null;
   }
@@ -133,7 +149,7 @@ export namespace parseConfigYml {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata.
+     * Parse a CircleCI v2.1 config.yml file into a PipelineConfig object, extracting jobs, workflows, orbs, and parameters.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: parseConfigYml.Params,
@@ -148,31 +164,33 @@ export namespace parseConfigYml {
 }
 
 /**
- * Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata.
+ * Parse a CircleCI v2.1 config.yml file into a PipelineConfig object, extracting jobs, workflows, orbs, and parameters.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} configId
  * @param {ActionParam.PrimitiveType<"string">} configVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"integer">} [jobCount]
- * @param {ActionParam.PrimitiveType<"string">} [refusalReasons]
- * @param {ActionParam.PrimitiveType<"string">} sourcePath
+ * @param {ActionParam.PrimitiveType<"boolean">} [hasOrbs]
+ * @param {ActionParam.PrimitiveType<"integer">} jobCount
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [parsedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceFilename
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [validationId]
- * @param {ActionParam.PrimitiveType<"string">} validationStatus
  * @param {ActionParam.PrimitiveType<"integer">} [workflowCount]
  */
 export interface parseConfigYml extends ActionDefinition<parseConfigYml.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'parseConfigYml';
-    description: 'Parse a CircleCI 2.1 config.yml file into a PipelineConfig object with structural metadata.';
+    description: 'Parse a CircleCI v2.1 config.yml file into a PipelineConfig object, extracting jobs, workflows, orbs, and parameters.';
     displayName: 'Parse Config YML';
     modifiedEntities: {
       PipelineConfig: {

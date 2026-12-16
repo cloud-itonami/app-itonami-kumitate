@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-kumitate
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kumitatepipelineplanning.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-kumitate")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2279)
+    (:md/sha256 "782c2c9ad878a56aad4921786ee43dfb87038ee501d10e38223055245be64be2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 21336)
+    (:md/sha256 "f3105c3f196223cf70f3f5b6d03ee9a09cdb095848ae2f33607deaf06d5a2a5a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "docs/aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 11917)
+    (:md/sha256 "c415c3c72dc8a49beb9293256904dcf090f63b17bc32db4d3b0aa3d0f8b661c6"))
+
+)

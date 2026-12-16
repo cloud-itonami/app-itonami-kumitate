@@ -17,6 +17,18 @@ export namespace compileWasmArtifact {
       nullable: false;
       type: 'string';
     };
+    artifactPath: {
+      displayName: 'ArtifactPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     compiledAt: {
       displayName: 'CompiledAt';
       multiplicity: false;
@@ -47,26 +59,44 @@ export namespace compileWasmArtifact {
       nullable: false;
       type: 'string';
     };
-    isPublished: {
-      displayName: 'IsPublished';
+    isBrowserReady: {
+      displayName: 'IsBrowserReady';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    sizeBytes: {
-      displayName: 'SizeBytes';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
-    sourceModule: {
-      displayName: 'SourceModule';
+    provenanceHash: {
+      displayName: 'ProvenanceHash';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    targetTriple: {
-      displayName: 'TargetTriple';
+    publicationHash: {
+      displayName: 'PublicationHash';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sessionId: {
+      displayName: 'SessionId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceHash: {
+      displayName: 'SourceHash';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,10 +116,14 @@ export namespace compileWasmArtifact {
   };
 
   /**
-   * Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata.
+   * Compile Kotoba source modules into a browser-ready WASM artifact using amu selfhost root compiler.
    */
   export interface Params {
     readonly artifactId: ActionParam.PrimitiveType<'string'>;
+
+    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -101,13 +135,19 @@ export namespace compileWasmArtifact {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isBrowserReady?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly sizeBytes: ActionParam.PrimitiveType<'integer'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceModule: ActionParam.PrimitiveType<'string'>;
+    readonly provenanceHash: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetTriple: ActionParam.PrimitiveType<'string'>;
+    readonly publicationHash?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceHash: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +157,7 @@ export namespace compileWasmArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata.
+     * Compile Kotoba source modules into a browser-ready WASM artifact using amu selfhost root compiler.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compileWasmArtifact.Params,
@@ -132,29 +172,34 @@ export namespace compileWasmArtifact {
 }
 
 /**
- * Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata.
+ * Compile Kotoba source modules into a browser-ready WASM artifact using amu selfhost root compiler.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} artifactId
+ * @param {ActionParam.PrimitiveType<"string">} artifactPath
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"integer">} sizeBytes
- * @param {ActionParam.PrimitiveType<"string">} sourceModule
- * @param {ActionParam.PrimitiveType<"string">} targetTriple
+ * @param {ActionParam.PrimitiveType<"boolean">} [isBrowserReady]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} provenanceHash
+ * @param {ActionParam.PrimitiveType<"string">} [publicationHash]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceHash
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface compileWasmArtifact extends ActionDefinition<compileWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compileWasmArtifact';
-    description: 'Compile a Kotoba module to WASM via amu selfhost and record provenance and publication metadata.';
+    description: 'Compile Kotoba source modules into a browser-ready WASM artifact using amu selfhost root compiler.';
     displayName: 'Compile WASM Artifact';
     modifiedEntities: {
       WasmArtifact: {

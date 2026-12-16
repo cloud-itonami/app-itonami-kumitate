@@ -17,25 +17,33 @@ import type {
 
 export namespace ValidationResult {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'configId'
     | 'createdAt'
-    | 'diagnosticCount'
     | 'egressPermitted'
     | 'executionMode'
-    | 'firstDiagnosticCode'
     | 'governanceStatus'
     | 'isAccepted'
+    | 'ontologyVerificationState'
+    | 'rejectionCount'
+    | 'repositoryAnchorId'
+    | 'sourceConfigId'
     | 'updatedAt'
     | 'validatedAt'
     | 'validationDigest'
     | 'validationId';
 
   export interface Links {
-    readonly referringValidations: PipelineConfig.ObjectSet;
-    readonly validatedConfig: $SingleLinkAccessor<PipelineConfig>;
+    readonly sourceConfig: $SingleLinkAccessor<PipelineConfig>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +59,6 @@ export namespace ValidationResult {
     /**
      *   property status: active
      *
-     *   display name: 'DiagnosticCount'
-     */
-    readonly diagnosticCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
@@ -69,12 +71,6 @@ export namespace ValidationResult {
     /**
      *   property status: active
      *
-     *   display name: 'FirstDiagnosticCode'
-     */
-    readonly firstDiagnosticCode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -84,6 +80,30 @@ export namespace ValidationResult {
      *   display name: 'IsAccepted'
      */
     readonly isAccepted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RejectionCount'
+     */
+    readonly rejectionCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceConfigId'
+     */
+    readonly sourceConfigId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -138,7 +158,7 @@ export interface ValidationResult extends $ObjectTypeDefinition {
     strictProps: ValidationResult.StrictProps;
     requiredProps: 'validationId';
     apiName: 'ValidationResult';
-    description: 'The outcome of Kotoba config validation including accepted or refused diagnostics.';
+    description: 'Outcome of config validation including named rejection reasons for refused configurations.';
     displayName: 'Validation Result';
     icon: {
       type: 'blueprint';
@@ -147,19 +167,24 @@ export interface ValidationResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      referringValidations: $ObjectMetadata.Link<PipelineConfig, true>;
-      validatedConfig: $ObjectMetadata.Link<PipelineConfig, false>;
+      sourceConfig: $ObjectMetadata.Link<PipelineConfig, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'validationId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -175,12 +200,6 @@ export interface ValidationResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DiagnosticCount'
-       */
-      diagnosticCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
@@ -193,12 +212,6 @@ export interface ValidationResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FirstDiagnosticCode'
-       */
-      firstDiagnosticCode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -208,6 +221,30 @@ export interface ValidationResult extends $ObjectTypeDefinition {
        *   display name: 'IsAccepted'
        */
       isAccepted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RejectionCount'
+       */
+      rejectionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceConfigId'
+       */
+      sourceConfigId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

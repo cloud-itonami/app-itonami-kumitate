@@ -17,26 +17,35 @@ import type {
 
 export namespace RunRecord {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'durationSeconds'
     | 'egressPermitted'
     | 'executionMode'
-    | 'finishedAt'
     | 'governanceStatus'
     | 'isFlaky'
-    | 'isSlow'
+    | 'jobName'
+    | 'ontologyVerificationState'
+    | 'pipelineId'
     | 'planId'
+    | 'repositoryAnchorId'
     | 'runId'
-    | 'startedAt'
     | 'status'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'workflowId';
 
   export interface Links {
     readonly sourcePlan: $SingleLinkAccessor<ExpandedPlan>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +73,6 @@ export namespace RunRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FinishedAt'
-     */
-    readonly finishedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -82,9 +85,21 @@ export namespace RunRecord {
     /**
      *   property status: active
      *
-     *   display name: 'IsSlow'
+     *   display name: 'JobName'
      */
-    readonly isSlow: $PropType['boolean'] | undefined;
+    readonly jobName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PipelineId'
+     */
+    readonly pipelineId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,15 +109,15 @@ export namespace RunRecord {
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly runId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RunId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly runId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -121,6 +136,12 @@ export namespace RunRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WorkflowId'
+     */
+    readonly workflowId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -151,7 +172,7 @@ export interface RunRecord extends $ObjectTypeDefinition {
     strictProps: RunRecord.StrictProps;
     requiredProps: 'runId';
     apiName: 'RunRecord';
-    description: 'A single pipeline or workflow run imported from CircleCI API v2 items or kumitate.runs.v1 format.';
+    description: 'A single CircleCI API v2 run item (kumitate.runs.v1) used for failure, flaky, and slow aggregation.';
     displayName: 'Run Record';
     icon: {
       type: 'blueprint';
@@ -160,10 +181,10 @@ export interface RunRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       sourcePlan: $ObjectMetadata.Link<ExpandedPlan, false>;
@@ -172,6 +193,12 @@ export interface RunRecord extends $ObjectTypeDefinition {
     primaryKeyApiName: 'runId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -199,12 +226,6 @@ export interface RunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FinishedAt'
-       */
-      finishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -217,9 +238,21 @@ export interface RunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsSlow'
+       *   display name: 'JobName'
        */
-      isSlow: $PropertyDef<'boolean', 'nullable', 'single'>;
+      jobName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PipelineId'
+       */
+      pipelineId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,15 +262,15 @@ export interface RunRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'RepositoryAnchorId'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RunId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -256,6 +289,12 @@ export interface RunRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WorkflowId'
+       */
+      workflowId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.RunRecord';
     status: 'ACTIVE';
